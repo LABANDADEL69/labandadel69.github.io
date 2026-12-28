@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>La Banda del 69</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#17130f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Banda del 69"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
+<style>
+:root{--tinta:#17130f;--papel:#f6efe0;--carta:#fffaf0;--oro:#d99a1c;--rojo:#b3361f;--verde:#2f6b3c;--gris:#6d6455;--linea:#dfd3bb}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:16px/1.45 "Century Gothic","Questrial","Avenir Next",system-ui,sans-serif;background:var(--papel);color:var(--tinta);padding-bottom:84px}
+header{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:3px solid var(--tinta);background:var(--carta)}
+header img{height:52px;width:auto}header h1{font-size:18px;line-height:1.15}#hora{font-size:12px;color:var(--gris);margin-top:2px}
+main{max-width:760px;margin:auto;padding:16px}h2{font-size:21px;margin:22px 0 10px}section>h2:first-child{margin-top:4px}
+.prox{background:var(--tinta);color:var(--papel);border-radius:14px;padding:18px;border-bottom:8px solid var(--oro)}
+.prox small{color:var(--oro);font-weight:700}.prox b{display:block;font-size:28px;line-height:1.15;margin:4px 0}.prox p{opacity:.9}
+.caja{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+.caja h3{font-size:17px;overflow-wrap:anywhere}.caja p{margin-top:4px;overflow-wrap:anywhere;white-space:pre-line}.nota{color:var(--gris);font-size:14px}
+.fila{display:flex;gap:12px;align-items:flex-start}.fila>div:last-child{flex:1;min-width:0}
+.fecha{width:62px;text-align:center;background:var(--oro);border-radius:10px;padding:6px 0;font-weight:700;flex:none;line-height:1.1}.fecha b{display:block;font-size:24px}.fecha.duda{background:var(--linea)}
+.eti{display:inline-block;font-size:12.5px;font-weight:700;border-radius:20px;padding:2px 10px;margin:6px 6px 0 0;background:#eadfc8}
+.eti.v{background:#d5e8d2;color:#1f4d2a}.eti.r{background:#f5d6cd;color:#7f2412}.eti.o{background:#f8e2ae;color:#5f4100}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.num div{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:10px 4px;text-align:center;font-size:12.5px;color:var(--gris)}.num b{display:block;font-size:24px;color:var(--tinta)}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mes h2{margin:0}.mes button{width:48px;height:44px;font-size:22px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:var(--carta);border:1px solid var(--linea);border-radius:10px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{text-align:center;font-size:12px;color:var(--gris);font-weight:700}
+.cal div{min-height:54px;background:var(--carta);border-radius:8px;padding:4px 2px;font-size:14px;overflow:hidden}.cal .no{background:none}.cal .hoy{box-shadow:inset 0 0 0 2px var(--tinta)}
+.cal .bolo{background:var(--oro);font-weight:700}.cal .duda{background:#f8e2ae}.cal em{display:block;font:700 10px/1.15 inherit;font-style:normal;font-size:9px;line-height:1.15;overflow-wrap:anywhere}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.filtros input{grid-column:1/-1}.filtros input,.filtros select{width:100%;padding:11px 12px;border:1px solid #bcae92;border-radius:10px;background:var(--carta)}
+.mas{width:100%;padding:12px}a{color:#7a3b00}
+nav{position:fixed;inset:auto 0 0;background:var(--tinta);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:150px;background:none;border:0;border-radius:0;color:#d8ccb4;padding:16px 2px 13px;font-size:13px;border-top:4px solid transparent}nav button[aria-current]{color:#fff;font-weight:700;border-color:var(--oro)}
+#aviso{background:#f5d6cd;padding:10px 16px;font-size:14px;text-align:center}
+#instalar{max-width:728px;margin:16px auto 0;width:calc(100% - 32px);background:#f8e2ae;border-radius:12px;padding:14px}#instalar div{display:flex;gap:8px;margin-top:10px}#instalar button{padding:12px 16px}#insi{flex:1;background:var(--tinta);color:#fff;font-weight:700}#insp{margin-top:10px;white-space:pre-line}
+@media(min-width:600px){.cal div{min-height:74px}.cal em{font-size:12px}nav button{font-size:15px}}
+</style></head><body>
+<header><img alt="La Banda del 69" src="logo.png"><div><h1>La Banda del 69</h1><div id="hora" role="status">Cargando...</div></div></header>
+<div id="aviso" hidden></div>
+<div id="instalar" hidden><b>Ponla en tu móvil con su icono</b><div><button id="insi">Instalar</button><button id="insn">Ahora no</button></div><p id="insp" role="status" hidden></p></div>
+<main>
+<section id="inicio"></section>
+<section id="calendario" hidden><div class="mes"><button id="ant" aria-label="Mes anterior">&lsaquo;</button><h2 id="nmes"></h2><button id="sig" aria-label="Mes siguiente">&rsaquo;</button></div><div class="cal" id="cal"></div><h2>Todos los bolos</h2><div id="bolos"></div></section>
+<section id="respuestas" hidden></section>
+<section id="contactos" hidden><h2>Contactos</h2><div class="filtros"><input id="q" type="search" placeholder="Buscar por nombre o pueblo" aria-label="Buscar"><select id="ft" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="fe" aria-label="Estado"><option value="">Todos los estados</option></select></div><p class="nota" id="cuantos"></p><div id="lista"></div><button class="mas" id="mas">Ver más</button></section>
+</main>
+<nav aria-label="Secciones"><button data-s="inicio" aria-current="page">Inicio</button><button data-s="calendario">Calendario</button><button data-s="respuestas">Respuestas</button><button data-s="contactos">Contactos</button></nav>
+<script>
+var API='https://script.google.com/macros/s/AKfycbzwM4UTcn3DAYYbuHgS4tposNDsp0d0Qc_t3y2C7N0NqhcSXBnpecfg8-Rq1FpWZo77Tw/exec';
+// La clave va detrás de # (no viaja al servidor que aloja la página) y se recuerda en este móvil.
+function guardar(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function leer(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+var enlace=(/^#([0-9a-f]{32})$/.exec(location.hash)||[])[1];if(enlace&&enlace!==leer('clave')){guardar('datos',null);guardar('clave',enlace)}
+// En iPhone el icono guarda la dirección completa; en los demás, el manifiesto.
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))){var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.json';document.head.appendChild(mf)}
+var CLAVE=enlace||leer('clave'),D=null,huella='',mes=new Date(),tope=40,ultimo=0,pidiendo=false;mes.setDate(1);
+var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function $(i){return document.getElementById(i)}
+// Todo lo que viene de la hoja se escribe como texto, nunca como código.
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(var i=3;i<arguments.length;i++)if(arguments[i])e.appendChild(arguments[i]);return e}
+function fecha(s){var m=/^(\d\d?)\/(\d\d?)\/(\d{4})/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1]):null}
+function hoy(){var d=new Date();d.setHours(0,0,0,0);return d}
+function llano(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function falta(d){var n=Math.round((d-hoy())/864e5);return n===0?'Es hoy':n===1?'Es mañana':'Faltan '+n+' días'}
+function boloCaja(b){var d=fecha(b.dia),f=el('div','fecha'+(b.estado==='Confirmado'?'':' duda'),null,el('b',0,d.getDate()),document.createTextNode(MES[d.getMonth()].slice(0,3)));
+ var t=el('div',0,null,el('h3',0,b.sitio),el('p','nota',DIA[d.getDay()]+', '+(b.hora?'a las '+b.hora:'hora por confirmar')+(b.localidad&&b.sitio.indexOf(b.localidad)<0?', '+b.localidad:'')));
+ if(b.llegada)t.appendChild(el('p',0,'Hay que estar a las '+b.llegada));
+ if(b.direccion){var a=el('a',0,b.direccion);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.direccion);a.target='_blank';a.rel='noopener';t.appendChild(el('p',0,null,a))}
+ if(b.notas)t.appendChild(el('p','nota',b.notas));
+ if(b.estado)t.appendChild(el('span','eti '+(b.estado==='Confirmado'?'v':b.estado==='Cancelado'?'r':'o'),b.estado));
+ return el('div','caja fila',null,f,t)}
+function resp(c){var x=el('div','caja',null,el('h3',0,c.nombre),el('p','nota',c.tipo+', '+c.contesto));x.appendChild(el('p',0,c.dijo));if(c.toca)x.appendChild(el('span','eti o',c.toca));return x}
+function vacio(id){var e=$(id);e.textContent='';return e}
+function pintar(){
+ var fut=D.bolos.filter(function(b){return fecha(b.dia)&&fecha(b.dia)>=hoy()&&b.estado!=='Cancelado'}).sort(function(a,b){return fecha(a.dia)-fecha(b.dia)});
+ var han=D.contactos.filter(function(c){return c.resp==='Sí'}).sort(function(a,b){return (fecha(b.contesto)||0)-(fecha(a.contesto)||0)});
+ var i=vacio('inicio'),p=fut[0];
+ if(p){var d=fecha(p.dia);i.appendChild(el('div','prox',null,el('small',0,'Próximo bolo'),el('b',0,p.sitio),el('p',0,DIA[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()]+(p.hora?', a las '+p.hora:', hora por confirmar')),el('p',0,falta(d)+(p.estado==='Confirmado'?'':', '+p.estado.toLowerCase()))))}
+ else i.appendChild(el('div','prox',null,el('b',0,'No hay bolos apuntados')));
+ if(fut.length>1){i.appendChild(el('h2',0,'Después'));fut.slice(1,4).forEach(function(b){i.appendChild(boloCaja(b))})}
+ i.appendChild(el('h2',0,'Correos de la banda'));
+ var n=function(f){return D.contactos.filter(f).length},g=el('div','num');
+ [[n(function(c){return c.enviado&&c.tipo!=='Página de anuncios'}),'Enviados'],[n(function(c){return c.estado==='Programado'}),'Programados'],[n(function(c){return c.resp==='Sí'&&c.tipo!=='Página de anuncios'}),'Contestaron'],[n(function(c){return c.estado==='Devuelto'}),'Devueltos']].forEach(function(x){g.appendChild(el('div',0,null,el('b',0,x[0]),document.createTextNode(x[1])))});i.appendChild(g);
+ if(han.length){i.appendChild(el('h2',0,'Última respuesta'));i.appendChild(resp(han[0]))}
+ var r=vacio('respuestas');r.appendChild(el('h2',0,'Han contestado '+han.length));han.forEach(function(c){r.appendChild(resp(c))});
+ var b=vacio('bolos');fut.forEach(function(x){b.appendChild(boloCaja(x))});if(!fut.length)b.appendChild(el('p','nota','No hay bolos apuntados.'));
+ [['ft','tipo'],['fe','estado']].forEach(function(z){var s=$(z[0]),v=s.value;while(s.options.length>1)s.remove(1);D.contactos.map(function(c){return c[z[1]]}).filter(function(x,k,a){return x&&a.indexOf(x)===k}).sort().forEach(function(x){s.add(new Option(x,x))});s.value=v;if(s.selectedIndex<0)s.value=''});
+ calendario();lista()}
+function calendario(){var c=vacio('cal'),y=mes.getFullYear(),m=mes.getMonth();$('nmes').textContent=MES[m]+' '+y;
+ ['L','M','X','J','V','S','D'].forEach(function(x){c.appendChild(el('span',0,x))});
+ for(var k=(new Date(y,m,1).getDay()+6)%7;k>0;k--)c.appendChild(el('div','no'));
+ for(var d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){var f=new Date(y,m,d),e=el('div',+f===+hoy()?'hoy':'',d);D.bolos.forEach(function(b){if(+fecha(b.dia)===+f&&b.estado!=='Cancelado'){e.className+=' bolo'+(b.estado==='Por confirmar'?' duda':'');e.appendChild(el('em',0,b.sitio+(b.hora?' '+b.hora:'')))}});c.appendChild(e)}}
+function lista(){var q=llano($('q').value),t=$('ft').value,s=$('fe').value,l=vacio('lista'),r=D.contactos.filter(function(c){return(!t||c.tipo===t)&&(!s||c.estado===s)&&(!q||llano(c.nombre+' '+c.localidad+' '+c.provincia).indexOf(q)>=0)});
+ $('cuantos').textContent=r.length+(r.length===1?' contacto':' contactos');
+ r.slice(0,tope).forEach(function(c){var x=el('div','caja',null,el('h3',0,c.nombre),el('p','nota',[c.tipo,c.localidad!==c.nombre?c.localidad:'',c.provincia].filter(Boolean).join(', ')));if(c.correo)x.appendChild(el('p',0,c.correo));
+  x.appendChild(el('span','eti '+({Enviado:'v',Devuelto:'r',Programado:'o'}[c.estado]||''),c.estado+(c.enviado?' el '+c.enviado:'')));if(c.resp==='Sí')x.appendChild(el('span','eti v','Contestó'+(c.contesto?' el '+c.contesto:'')));if(c.toca)x.appendChild(el('p','nota',c.toca));l.appendChild(x)});
+ $('mas').hidden=r.length<=tope}
+function ir(s){['inicio','calendario','respuestas','contactos'].forEach(function(x){$(x).hidden=x!==s});document.querySelectorAll('nav button').forEach(function(b){b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});scrollTo(0,0)}
+function aviso(t){$('aviso').textContent=t||'';$('aviso').hidden=!t}
+function cerrar(t){D=null;huella='';guardar('datos',null);document.querySelector('main').hidden=true;document.querySelector('nav').hidden=true;$('hora').textContent='';aviso(t)}
+function mostrar(r){$('hora').textContent='Correo revisado: '+r.gmail;var h=JSON.stringify(r);if(h!==huella){huella=h;D=r;pintar();guardar('datos',h)}}
+function pedir(){if(pidiendo||!CLAVE)return;pidiendo=true;
+ fetch(API+'?datos=1&k='+CLAVE,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(r){
+  if(!r){guardar('clave',null);CLAVE='';cerrar('Este enlace ya no funciona. Pide uno nuevo a la banda.');return}aviso('');mostrar(r)
+ }).catch(function(){aviso(D?'Sin conexión. Ves los últimos datos guardados.':'Sin conexión ahora mismo. Se volverá a intentar solo.')}).then(function(){pidiendo=false;ultimo=Date.now()})}
+if(!CLAVE)cerrar('Abre la aplicación con tu enlace personal.');else try{var g=leer('datos');if(g)mostrar(JSON.parse(g))}catch(e){}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){ir(b.dataset.s)}});
+$('ant').onclick=function(){mes.setMonth(mes.getMonth()-1);if(D)calendario()};$('sig').onclick=function(){mes.setMonth(mes.getMonth()+1);if(D)calendario()};
+['q','ft','fe'].forEach(function(i){$(i).oninput=function(){tope=40;if(D)lista()}});$('mas').onclick=function(){tope+=40;lista()};
+// Botón de instalar: usa el aviso del navegador si lo da; si no, enseña los pasos.
+var oferta=null,movil=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)),apple=movil&&!/Android/.test(navigator.userAgent);
+function pasos(t){$('insp').textContent=t;$('insp').hidden=false}
+if(CLAVE&&movil&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&leer('instalar')!=='no')$('instalar').hidden=false;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();oferta=e});
+addEventListener('appinstalled',function(){oferta=null;pasos('Instalada. Si no ves el icono, desliza hacia arriba para ver todas las aplicaciones y busca "Banda".')});
+$('insn').onclick=function(){guardar('instalar','no');$('instalar').hidden=true};
+$('insi').onclick=function(){
+ if(oferta){var o=oferta;oferta=null;o.prompt();return}
+ pasos(apple?'1. Abre este enlace en Safari.\n2. Pulsa el botón de compartir (un cuadrado con una flecha).\n3. Elige "Añadir a pantalla de inicio".':'1. Si has abierto el enlace desde WhatsApp, cópialo y pégalo en Chrome.\n2. Con esta pantalla delante, pulsa los tres puntos de arriba a la derecha.\n3. Baja hasta "Añadir a pantalla de inicio" y acepta.\nSi pone "Abrir Banda del 69", ya está instalada: búscala en tus aplicaciones.')};
+pedir();setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-ultimo>29000)pedir()},5000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pedir()});
+</script></body></html>
