@@ -30,6 +30,9 @@ nav button{flex:1 1 auto;max-width:150px;background:none;border:0;border-radius:
 #aviso{background:#f5d6cd;padding:10px 16px;font-size:14px;text-align:center}
 #instalar{max-width:728px;margin:16px auto 0;width:calc(100% - 32px);background:#f8e2ae;border-radius:12px;padding:14px}#instalar div{display:flex;gap:8px;margin-top:10px}#instalar button{padding:12px 16px}#insi{flex:1;background:var(--tinta);color:#fff;font-weight:700}#insp{margin-top:10px;white-space:pre-line}
 @media(min-width:600px){.cal div{min-height:74px}.cal em{font-size:12px}nav button{font-size:15px}}
+.fallo{background:var(--tinta);color:var(--papel);border-radius:12px;padding:14px;margin-top:10px;border-bottom:6px solid var(--oro)}.fallo small{color:var(--oro);font-weight:700;font-size:14px}.fallo p{font-size:17px}
+.uno{background:#f8e2ae;border-radius:12px;padding:12px 14px;margin-top:10px}details{border-top:1px solid var(--linea);margin-top:10px}details+details{margin-top:0}summary{padding:12px 0;font-weight:700;cursor:pointer}details p{padding-bottom:8px}
+@media(max-width:420px){nav button{font-size:10.5px}}
 </style></head><body>
 <header><img alt="La Banda del 69" src="logo.png"><div><h1>La Banda del 69</h1><div id="hora" role="status">Cargando...</div></div></header>
 <div id="aviso" hidden></div>
@@ -39,9 +42,10 @@ nav button{flex:1 1 auto;max-width:150px;background:none;border:0;border-radius:
 <section id="calendario" hidden><div class="mes"><button id="ant" aria-label="Mes anterior">&lsaquo;</button><h2 id="nmes"></h2><button id="sig" aria-label="Mes siguiente">&rsaquo;</button></div><div class="cal" id="cal"></div><p class="nota" style="margin-top:8px">Dorado: bolo. Verde: ensayo.</p><h2>Todos los bolos</h2><div id="bolos"></div></section>
 <section id="ensayos" hidden><h2>Ensayos</h2><div id="lens"></div></section>
 <section id="respuestas" hidden></section>
+<section id="consejo" hidden></section>
 <section id="contactos" hidden><h2>Contactos</h2><div class="filtros"><input id="q" type="search" placeholder="Buscar por nombre o pueblo" aria-label="Buscar"><select id="ft" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="fe" aria-label="Estado"><option value="">Todos los estados</option></select></div><p class="nota" id="cuantos"></p><div id="lista"></div><button class="mas" id="mas">Ver más</button></section>
 </main>
-<nav aria-label="Secciones"><button data-s="inicio" aria-current="page">Inicio</button><button data-s="calendario">Calendario</button><button data-s="ensayos">Ensayos</button><button data-s="respuestas">Respuestas</button><button data-s="contactos">Contactos</button></nav>
+<nav aria-label="Secciones"><button data-s="inicio" aria-current="page">Inicio</button><button data-s="calendario">Calendario</button><button data-s="ensayos">Ensayos</button><button data-s="respuestas">Respuestas</button><button data-s="contactos">Contactos</button><button data-s="consejo">Consejo</button></nav>
 <script>
 var API='https://script.google.com/macros/s/AKfycbzwM4UTcn3DAYYbuHgS4tposNDsp0d0Qc_t3y2C7N0NqhcSXBnpecfg8-Rq1FpWZo77Tw/exec';
 // La clave va detrás de # (no viaja al servidor que aloja la página) y se recuerda en este móvil.
@@ -70,6 +74,15 @@ function ensayoCaja(b){var d=fecha(b.dia),t=el('div',0,null,el('h3',0,b.sitio||'
  if(b.notas)t.appendChild(el('p','nota',b.notas));
  return el('div','caja fila',null,el('div','fecha ens',null,el('b',0,d.getDate()),document.createTextNode(MES[d.getMonth()].slice(0,3))),t)}
 function resp(c){var x=el('div','caja',null,el('h3',0,c.nombre),el('p','nota',c.tipo+', '+c.contesto));x.appendChild(el('p',0,c.dijo));if(c.toca)x.appendChild(el('span','eti o',c.toca));return x}
+function reunion(c){var d=fecha(c.dia),x=el('div','caja',null,el('p','nota',d?DIA[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()]+' de '+d.getFullYear():c.dia),el('h3',0,c.pregunta));
+ x.appendChild(el('div','fallo',null,el('small',0,'Veredicto'),el('p',0,c.veredicto)));
+ if(c.primero)x.appendChild(el('div','uno',null,el('b',0,'Lo primero'),el('p',0,c.primero)));
+ [['plan','Plan con fechas'],['coinciden','En qué están de acuerdo'],['chocan','En qué no se ponen de acuerdo'],['faltaba','Lo que nadie había visto']].forEach(function(z){if(!c[z[0]])return;var t=el('details',0,null,el('summary',0,z[1]));c[z[0]].split('\n').forEach(function(p){t.appendChild(el('p',0,p))});x.appendChild(t)});return x}
+// Solo se vuelve a dibujar si cambia, para no cerrar lo que se está leyendo.
+var huellaC='';
+function consejo(){var l=(D.consejo||[]).slice().sort(function(a,b){return (fecha(b.dia)||0)-(fecha(a.dia)||0)}),h=JSON.stringify(l);if(h===huellaC)return;huellaC=h;
+ var s=vacio('consejo');s.appendChild(el('h2',0,'Consejo de la banda'));s.appendChild(el('p','nota','Cinco asesores de inteligencia artificial opinan y se corrigen entre ellos. Es una ayuda: decide la banda.'));
+ var g=el('div');g.style.marginTop='12px';l.forEach(function(c){g.appendChild(reunion(c))});if(!l.length)g.appendChild(el('p','nota','Todavía no hay reuniones.'));s.appendChild(g)}
 function vacio(id){var e=$(id);e.textContent='';return e}
 function pintar(){
  var fut=D.bolos.filter(function(b){return fecha(b.dia)&&fecha(b.dia)>=hoy()&&b.estado!=='Cancelado'}).sort(function(a,b){return fecha(a.dia)-fecha(b.dia)});
@@ -88,7 +101,7 @@ function pintar(){
  var r=vacio('respuestas');r.appendChild(el('h2',0,'Han contestado '+han.length));han.forEach(function(c){r.appendChild(resp(c))});
  var b=vacio('bolos');fut.forEach(function(x){b.appendChild(boloCaja(x))});if(!fut.length)b.appendChild(el('p','nota','No hay bolos apuntados.'));
  [['ft','tipo'],['fe','estado']].forEach(function(z){var s=$(z[0]),v=s.value;while(s.options.length>1)s.remove(1);D.contactos.map(function(c){return c[z[1]]}).filter(function(x,k,a){return x&&a.indexOf(x)===k}).sort().forEach(function(x){s.add(new Option(x,x))});s.value=v;if(s.selectedIndex<0)s.value=''});
- calendario();lista()}
+ consejo();calendario();lista()}
 function calendario(){var c=vacio('cal'),y=mes.getFullYear(),m=mes.getMonth();$('nmes').textContent=MES[m]+' '+y;
  ['L','M','X','J','V','S','D'].forEach(function(x){c.appendChild(el('span',0,x))});
  for(var k=(new Date(y,m,1).getDay()+6)%7;k>0;k--)c.appendChild(el('div','no'));
@@ -98,7 +111,7 @@ function lista(){var q=llano($('q').value),t=$('ft').value,s=$('fe').value,l=vac
  r.slice(0,tope).forEach(function(c){var x=el('div','caja',null,el('h3',0,c.nombre),el('p','nota',[c.tipo,c.localidad!==c.nombre?c.localidad:'',c.provincia].filter(Boolean).join(', ')));if(c.correo)x.appendChild(el('p',0,c.correo));
   x.appendChild(el('span','eti '+({Enviado:'v',Devuelto:'r',Programado:'o'}[c.estado]||''),c.estado+(c.enviado?' el '+c.enviado:'')));if(c.resp==='Sí')x.appendChild(el('span','eti v','Contestó'+(c.contesto?' el '+c.contesto:'')));if(c.toca)x.appendChild(el('p','nota',c.toca));l.appendChild(x)});
  $('mas').hidden=r.length<=tope}
-function ir(s){['inicio','calendario','ensayos','respuestas','contactos'].forEach(function(x){$(x).hidden=x!==s});document.querySelectorAll('nav button').forEach(function(b){b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});scrollTo(0,0)}
+function ir(s){['inicio','calendario','ensayos','respuestas','contactos','consejo'].forEach(function(x){$(x).hidden=x!==s});document.querySelectorAll('nav button').forEach(function(b){b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});scrollTo(0,0)}
 function aviso(t){$('aviso').textContent=t||'';$('aviso').hidden=!t}
 function cerrar(t){D=null;huella='';guardar('datos',null);document.querySelector('main').hidden=true;document.querySelector('nav').hidden=true;$('hora').textContent='';aviso(t)}
 function mostrar(r){$('hora').textContent='Correo revisado: '+r.gmail;var h=JSON.stringify(r);if(h!==huella){huella=h;D=r;pintar();guardar('datos',h)}}
